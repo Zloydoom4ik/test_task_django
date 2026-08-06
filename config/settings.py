@@ -175,3 +175,17 @@ CELERY_TIMEZONE = 'UTC'
 
 IMPORT_SOURCE_URL = os.environ.get('IMPORT_SOURCE_URL', 'https://dummyjson.com/products?limit=0')
 IMPORT_TIMEOUT = int(os.environ.get('IMPORT_TIMEOUT', '15'))
+
+# logging configuration
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'simple': {'format': '{asctime} {levelname} {name}: {message}', 'style': '{'},
+    },
+    'handlers': {
+        'console': {'class': 'logging.StreamHandler', 'formatter': 'simple'},
+    },
+    'root': {'handlers': ['console'], 'level': 'INFO'},
+}
