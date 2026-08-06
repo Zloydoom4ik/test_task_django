@@ -9,3 +9,4 @@ requests~=2.32
 gunicorn~=23.0
 pytest~=8.4
 pytest-django~=4.11
+flake8~=7.3

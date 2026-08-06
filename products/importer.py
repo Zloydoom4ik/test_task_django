@@ -29,7 +29,12 @@ def fetch_raw() -> pd.DataFrame:
     payload = response.json()
     products = payload["products"]
 
-    logger.info("Из источника %s получено %s записей (всего в источнике %s)", url, len(products), payload["total"])
+    logger.info(
+        "Из источника %s получено %s записей (всего в источнике %s)",
+        url,
+        len(products),
+        payload["total"],
+    )
 
     return pd.json_normalize(products)
 
