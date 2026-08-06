@@ -6,6 +6,7 @@ import requests
 from django.conf import settings
 
 from .models import Item
+from .stats import invalidate_stats_cache
 
 logger = logging.getLogger(__name__)
 
@@ -104,6 +105,7 @@ def run_import() -> dict:
     logger.info("Импорт запущен")
 
     stats = save(normalize(fetch_raw()))
+    invalidate_stats_cache()
 
     logger.info(
         "Импорт завершён: всего %(total)s, создано %(created)s, обновлено %(updated)s",
