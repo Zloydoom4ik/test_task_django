@@ -1,6 +1,10 @@
 venv/
 myenv/
+.venv/
 __pycache__/
 *.pyc
 .env
 .pytest_cache/
+.mypy_cache/
+db.sqlite3
+staticfiles/
