@@ -171,6 +171,15 @@ CELERY_BROKER_URL = os.environ.get('CELERY_BROKER_URL', 'redis://localhost:6379/
 CELERY_RESULT_BACKEND = CELERY_BROKER_URL
 CELERY_TIMEZONE = 'UTC'
 
+IMPORT_INTERVAL_MINUTES = int(os.environ.get('IMPORT_INTERVAL_MINUTES', '10'))
+
+CELERY_BEAT_SCHEDULE = {
+    'import-products': {
+        'task': 'products.import_products',
+        'schedule': IMPORT_INTERVAL_MINUTES * 60,
+    },
+}
+
 # Import data settings
 
 IMPORT_SOURCE_URL = os.environ.get('IMPORT_SOURCE_URL', 'https://dummyjson.com/products?limit=0')
