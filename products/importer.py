@@ -65,7 +65,7 @@ def normalize(raw: pd.DataFrame) -> pd.DataFrame:
 
 
 def save(df: pd.DataFrame) -> dict:
-    """Запись данных в базу: вставляем новое, обновляем существующее."""
+    """Запись данных в базу"""
     if df.empty:
         return {"total": 0, "created": 0, "updated": 0}
 
@@ -97,3 +97,16 @@ def save(df: pd.DataFrame) -> dict:
         "created": len(external_ids - existing),
         "updated": len(existing),
     }
+
+
+def run_import() -> dict:
+    """Запуск импорта товаров из внешнего источника в базу данных."""
+    logger.info("Импорт запущен")
+
+    stats = save(normalize(fetch_raw()))
+
+    logger.info(
+        "Импорт завершён: всего %(total)s, создано %(created)s, обновлено %(updated)s",
+        stats,
+    )
+    return stats
