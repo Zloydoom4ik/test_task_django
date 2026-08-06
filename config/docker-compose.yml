@@ -32,6 +32,8 @@ services:
       POSTGRES_PASSWORD: app
       REDIS_URL: redis://redis:6379/1
       CELERY_BROKER_URL: redis://redis:6379/0
+      IMPORT_SOURCE_URL: https://dummyjson.com/products?limit=0
+      IMPORT_TIMEOUT: "15"
     ports:
       - "8000:8000"
     depends_on:

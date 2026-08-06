@@ -170,3 +170,8 @@ REST_FRAMEWORK = {
 CELERY_BROKER_URL = os.environ.get('CELERY_BROKER_URL', 'redis://localhost:6379/0')
 CELERY_RESULT_BACKEND = CELERY_BROKER_URL
 CELERY_TIMEZONE = 'UTC'
+
+# Import data settings
+
+IMPORT_SOURCE_URL = os.environ.get('IMPORT_SOURCE_URL', 'https://dummyjson.com/products?limit=0')
+IMPORT_TIMEOUT = int(os.environ.get('IMPORT_TIMEOUT', '15'))
